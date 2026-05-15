@@ -1,0 +1,628 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Secure properly Workflow for Everyone</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- HOME PAGE -->
+
+    <section id="homePage" class="page active-page">
+
+        <div class="home-container">
+
+            <h1 class="main-title">
+                Secure property Workflow for Everyone
+            </h1>
+
+            <p class="sub-title">
+                Choose Your Role
+            </p>
+
+            <div class="role-container">
+
+                <!-- BUYER -->
+
+                <div class="role-card">
+
+                    <h2>Buyer</h2>
+
+                    <p>
+                        Upload documents,
+                        track registrations
+                        and communicate with seller.
+                    </p>
+
+                    <button onclick="openAuth('Buyer')">
+                        Continue
+                    </button>
+
+                </div>
+
+                <!-- SELLER -->
+
+                <div class="role-card">
+
+                    <h2>Seller</h2>
+
+                    <p>
+                        Manage property details,
+                        approvals and registration workflow.
+                    </p>
+
+                    <button onclick="openAuth('Seller')">
+                        Continue
+                    </button>
+
+                </div>
+
+                <!-- MEDIATOR -->
+
+                <div class="role-card">
+
+                    <h2>lawyer</h2>
+
+                    <p>
+                        Handle registrations,
+                        alerts, meetings and complete process.
+                    </p>
+
+                    <button onclick="openAuth('lawyer')">
+                        Continue
+                    </button>
+
+                </div>
+                <!-- clerk -->
+
+                <div class="role-card">
+
+                    <h2>clerk</h2>
+
+                    <p>
+                        Handle registrations,
+                        alerts, meetings and complete process.
+                    </p>
+
+                    <button onclick="openAuth('clerk')">
+                        Continue
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- AUTH PAGE -->
+
+    <section id="authPage" class="page">
+
+        <div class="auth-container">
+
+            <!-- LEFT -->
+
+            <div class="auth-left">
+
+                <h1 id="roleHeading">
+                    Portal
+                </h1>
+
+                <p>
+                    Secure Online Land Registration System
+                </p>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="auth-right">
+
+                <!-- TOGGLE -->
+
+                <div class="toggle-buttons">
+
+                    <button id="loginBtn"
+                        class="active-toggle"
+                        onclick="showLogin()">
+                        Login
+                    </button>
+
+                    <button id="signupBtn"
+                        onclick="showSignup()">
+                        Sign Up
+                    </button>
+
+                </div>
+
+                <!-- LOGIN -->
+
+                <div id="loginForm">
+
+                    <input type="email"
+                        placeholder="Enter Email">
+
+                    <input type="password"
+                        placeholder="Enter Password">
+
+                    <button class="main-btn"
+                        onclick="loginUser()">
+                        Login
+                    </button>
+
+                </div>
+
+                <!-- SIGNUP -->
+
+                <div id="signupForm"
+                    class="hide">
+
+                    <input type="text"
+                        placeholder="Full Name">
+
+                    <input type="email"
+                        placeholder="Email">
+
+                    <input type="password"
+                        placeholder="Create Password">
+
+                    <input type="password"
+                        placeholder="Confirm Password">
+
+                    <button class="main-btn"
+                        onclick="signupUser()">
+                        Create Account
+                    </button>
+
+                </div>
+
+                <button class="back-btn"
+                    onclick="goHome()">
+                    Back
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboardPage" class="page">
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+            <h2 id="sidebarTitle">
+                Dashboard
+            </h2>
+
+            <ul>
+
+                <li>Dashboard</li>
+
+                <li>Active Registrations</li>
+
+                <li>Create Registration</li>
+
+                <li>Documents</li>
+
+                <li>Alerts</li>
+
+                <li>Calendar</li>
+
+                <li>Chat</li>
+
+                <li>Profile</li>
+
+                <li onclick="logoutUser()">
+                    Logout
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+            <!-- TOPBAR -->
+
+            <div class="topbar">
+
+                <h1 id="dashboardHeading">
+                    Dashboard
+                </h1>
+
+                <div class="welcome-box"
+                    id="welcomeText">
+
+                    Welcome
+
+                </div>
+
+            </div>
+
+            <!-- CARDS -->
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Active Registrations</h3>
+
+                    <p>18</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Pending Documents</h3>
+
+                    <p>7</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Deadlines</h3>
+
+                    <p>3</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Completed</h3>
+
+                    <p>29</p>
+
+                </div>
+
+            </div>
+
+            <!-- DASHBOARD LAYOUT -->
+
+            <div class="dashboard-layout">
+
+                <!-- LEFT -->
+
+                <div class="left-panel">
+
+                    <!-- REGISTRATION -->
+
+                    <div class="box">
+
+                        <h2>Active Registrations</h2>
+
+                        <table>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Buyer</th>
+
+                                <th>Seller</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>REG101</td>
+
+                                <td>Rahul</td>
+
+                                <td>Ramesh</td>
+
+                                <td>Waiting Seller Docs</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>REG102</td>
+
+                                <td>Anjali</td>
+
+                                <td>Suresh</td>
+
+                                <td>Submitted</td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                    <!-- STATUS -->
+
+                    <div class="box">
+
+                        <h2>Registration Status</h2>
+
+                        <div class="status-container">
+
+                            <div class="status active-status">
+                                Initiated
+                            </div>
+
+                            <div class="status active-status">
+                                Waiting Docs
+                            </div>
+
+                            <div class="status">
+                                Clearance
+                            </div>
+
+                            <div class="status">
+                                Submitted
+                            </div>
+
+                            <div class="status">
+                                Closed
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DOCUMENTS -->
+
+                    <div class="box">
+
+                        <h2>Uploaded Documents</h2>
+
+                        <ul class="doc-list">
+
+                            <li>Aadhar Card.pdf</li>
+
+                            <li>Sale Deed.pdf</li>
+
+                            <li>Tax Receipt.pdf</li>
+
+                            <li>Property Certificate.pdf</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+
+                <div class="right-panel">
+
+                    <!-- ALERTS -->
+
+                    <div class="box">
+
+                        <h2>Alerts</h2>
+
+                        <div class="alert red">
+                            Missing Seller Documents
+                        </div>
+
+                        <div class="alert orange">
+                            Registration Deadline Tomorrow
+                        </div>
+
+                        <div class="alert green">
+                            Buyer Uploaded Documents
+                        </div>
+
+                    </div>
+
+                    <!-- WEEK WISE CALENDAR -->
+
+                    <div class="box">
+
+                        <h2>Weekly Calendar</h2>
+
+                        <!-- DAYS -->
+
+                        <div class="week-header">
+
+                            <div>Sunday</div>
+                            <div>Monday</div>
+                            <div>Tuesday</div>
+                            <div>Wednesday</div>
+                            <div>Thursday</div>
+                            <div>Friday</div>
+                            <div>Saturday</div>
+
+                        </div>
+
+                        <!-- WEEK 1 -->
+
+                        <div class="week-row">
+
+                            <div class="calendar-day empty"></div>
+
+                            <div class="calendar-day empty"></div>
+
+                            <div class="calendar-day">
+                                <span class="date">1</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">2</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">3</span>
+                            </div>
+
+                            <div class="calendar-day event-day">
+
+                                <span class="date">4</span>
+
+                                <p>Buyer Meeting</p>
+
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">5</span>
+                            </div>
+
+                        </div>
+
+                        <!-- WEEK 2 -->
+
+                        <div class="week-row">
+
+                            <div class="calendar-day">
+                                <span class="date">6</span>
+                            </div>
+
+                            <div class="calendar-day event-day">
+
+                                <span class="date">7</span>
+
+                                <p>Document Verification</p>
+
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">8</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">9</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">10</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">11</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">12</span>
+                            </div>
+
+                        </div>
+
+                        <!-- WEEK 3 -->
+
+                        <div class="week-row">
+
+                            <div class="calendar-day">
+                                <span class="date">13</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">14</span>
+                            </div>
+
+                            <div class="calendar-day event-day">
+
+                                <span class="date">15</span>
+
+                                <p>Seller Approval</p>
+
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">16</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">17</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">18</span>
+                            </div>
+
+                            <div class="calendar-day">
+                                <span class="date">19</span>
+                            </div>
+
+                        </div>
+
+                        <!-- EVENTS -->
+
+                        <div class="event-details">
+
+                            <h4>Today's Events</h4>
+
+                            <p>10:00 AM - Buyer Meeting</p>
+
+                            <p>2:00 PM - Document Verification</p>
+
+                            <p>4:00 PM - Seller Approval</p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CHAT -->
+
+                    <div class="box">
+
+                        <h2>Chat Box</h2>
+
+                        <div class="chat-box">
+
+                            <div class="message buyer-msg">
+                                Buyer : Uploaded documents
+                            </div>
+
+                            <div class="message seller-msg">
+                                Seller : Waiting for approval
+                            </div>
+
+                            <div class="message mediator-msg">
+                                Mediator : Upload tax receipt
+                            </div>
+
+                        </div>
+
+                        <div class="chat-input">
+
+                            <input type="text"
+                                placeholder="Type Message">
+
+                            <button>
+                                Send
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
